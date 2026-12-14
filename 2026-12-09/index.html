@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Do it with me · Strategy Circle 9 December</title>
+<meta name="claude:search" content="A phone page that helps a member put one class into action. She copies a ready-made coach prompt, pastes it into Claude, and Claude walks her through each task one question at a time. The page shows what she will have at the end, a finished example, a tick list that remembers progress, and a copy line for when she gets stuck. Like a guided homework kit or a step-by-step action plan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Outfit:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fbf8fc,#140e18);--card:light-dark(#ffffff,#1f1726);--soft:light-dark(#f1e9f6,#2a2032);
+--ink:light-dark(#2a1838,#f3edf7);--body:light-dark(#4b3b58,#d5cadd);--mute:light-dark(#83769a,#a397ad);
+--plum:#2a1838;--gold:light-dark(#a9782a,#e0bc78);--goldbg:light-dark(#f6ebd5,#3a2e1e);--rose:light-dark(#b8426d,#e982a8);--rosebg:light-dark(#f9e3ec,#3a2030);
+--ok:light-dark(#2f7d5b,#7cd0a6);--line:light-dark(#e4d9ec,#372c40);
+--fd:"Fraunces",Georgia,serif;--fb:"Outfit","Segoe UI",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--body);font:17px/1.55 var(--fb);overflow-x:clip}
+main{max-width:640px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px)) 48px max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--fd);color:var(--ink);font-weight:600;line-height:1.08;margin:0;text-wrap:balance}
+p{margin:0}
+.hero{background:var(--plum);color:#fff;margin:0 calc(-1*max(16px,env(safe-area-inset-left,0px)));padding:28px max(20px,env(safe-area-inset-left,0px)) 30px;display:grid;gap:14px}
+.hero small{color:#e2c48b;font-weight:600;font-size:14px}
+.hero h1{color:#fff;font-size:clamp(34px,9vw,48px)}
+.hero h1 em{color:#e2c48b;font-weight:400}
+.hero p{color:#ece3f2;font-size:17px;max-width:34ch}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:6px}
+.how div{background:rgba(255,255,255,.08);border-radius:16px;padding:12px 8px;text-align:center;font-size:14px;line-height:1.3;color:#fff}
+.how svg{width:46px;height:46px;display:block;margin:0 auto 6px}
+section{margin-top:28px;display:grid;gap:14px}
+h2{font-size:26px}
+.go{display:grid;gap:10px;background:var(--card);border:2px solid var(--gold);border-radius:22px;padding:18px}
+button,.btn{font:600 18px var(--fb);border:0;border-radius:16px;min-height:56px;padding:12px 18px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;text-decoration:none}
+.primary{background:var(--gold);color:#1b1022}
+.secondary{background:var(--plum);color:#fff}
+:root[data-theme=dark] .secondary{background:#3a2a48}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .secondary{background:#3a2a48}}
+button:focus-visible,.btn:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+.note{font-size:14px;color:var(--mute);text-align:center}
+.done{display:none;color:var(--ok);font-weight:600;text-align:center;font-size:15px}
+.done.show{display:block}
+details{background:var(--soft);border-radius:14px;padding:12px 14px}
+summary{cursor:pointer;font-weight:600;color:var(--ink);min-height:28px}
+pre{white-space:pre-wrap;font:14px/1.5 ui-monospace,Menlo,monospace;color:var(--ink);margin:10px 0 0;max-height:320px;overflow:auto}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tile{background:var(--card);border-radius:18px;padding:14px;display:grid;gap:6px;box-shadow:0 1px 0 var(--line)}
+.tile svg{width:44px;height:44px}
+.tile b{color:var(--ink);font-size:16px;line-height:1.25}
+.tile span{font-size:14px;line-height:1.35;color:var(--mute)}
+.ex{background:var(--card);border-radius:22px;padding:18px;display:grid;gap:14px;border:1px dashed var(--line)}
+.ex .tag{justify-self:start;background:var(--rosebg);color:var(--rose);font-weight:600;font-size:13px;border-radius:999px;padding:3px 12px}
+.ex h3{font-size:20px}
+.line{background:var(--goldbg);border-radius:14px;padding:12px 14px;color:var(--ink);font-size:17px;line-height:1.45}
+.boxes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.boxes div{border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.35;background:var(--soft)}
+.boxes div b{display:block;font-size:13px;color:var(--ink)}
+.boxes .p{background:var(--rosebg)}
+.hooks{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.hooks li{background:var(--soft);border-radius:12px;padding:10px 12px;font-size:15px;color:var(--ink)}
+.check{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.check label{display:grid;grid-template-columns:32px 1fr;gap:12px;align-items:center;background:var(--card);border-radius:16px;padding:12px 14px;min-height:56px;cursor:pointer;box-shadow:0 1px 0 var(--line);color:var(--ink);font-size:16px;line-height:1.3}
+.check input{width:28px;height:28px;accent-color:var(--gold);margin:0}
+.check input:checked + span{color:var(--mute);text-decoration:line-through}
+.bar{height:12px;background:var(--soft);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--gold);border-radius:99px;transition:width .3s}
+.count{font-size:15px;color:var(--mute)}
+.stuck{background:var(--rosebg);border-radius:22px;padding:18px;display:grid;gap:12px}
+.stuck p{color:var(--ink)}
+.next{background:var(--plum);color:#fff;border-radius:22px;padding:18px;display:grid;gap:6px}
+.next h3{color:#e2c48b;font-size:20px}
+.next p{color:#ece3f2;font-size:16px}
+footer{margin-top:24px;text-align:center;font-size:13px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+.lessons{display:grid;gap:12px;counter-reset:l}
+.lesson{background:var(--card);border-radius:20px;padding:16px;display:grid;gap:10px;box-shadow:0 1px 0 var(--line);counter-increment:l}
+.lesson header{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:center}
+.lesson header svg{width:44px;height:44px;background:var(--goldbg);border-radius:12px;padding:6px}
+.lesson h3{font-size:20px}
+.lesson h3::before{content:counter(l) ". ";color:var(--gold)}
+.lesson q{font-family:var(--fd);font-style:italic;color:var(--ink);font-size:17px;line-height:1.4;border-left:3px solid var(--gold);padding-left:12px;quotes:"\201C" "\201D"}
+.lesson .who{font-size:13px;color:var(--mute);margin-top:-6px;padding-left:15px}
+.path{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0;padding:0;list-style:none}
+.path li{background:var(--soft);color:var(--ink);border-radius:999px;padding:5px 12px;font-size:14px;font-weight:500}
+.path li:not(:last-child)::after{content:"→";margin-left:8px;color:var(--gold);font-weight:700}
+.vs{display:grid;gap:8px}
+.vs div{border-radius:12px;padding:10px 12px;font-size:15px;line-height:1.4;color:var(--ink)}
+.vs .bad{background:var(--rosebg)}.vs .good{background:var(--goldbg)}
+.vs b{display:block;font-size:12px;letter-spacing:.02em}
+.try{display:grid;gap:8px;background:var(--soft);border-radius:14px;padding:12px}
+.try p{font-size:15px;color:var(--ink);line-height:1.45;font-family:ui-monospace,Menlo,monospace;white-space:pre-wrap}
+.try button{min-height:44px;font-size:15px;background:var(--plum);color:#fff;border-radius:12px}
+.try .done{font-size:14px}
+</style>
+</head>
+<body>
+<main>
+<header class="hero">
+  <small>Strategy Circle with Nikunj · 9 December</small>
+  <h1>Do it <em>with me</em></h1>
+  <p>First learn how Nikunj uses Claude, in 11 short lessons with a line to try for each. Then your coach does every task from this class with you, one small step at a time.</p>
+  <div class="how">
+    <div><svg viewBox="0 0 46 46"><rect x="12" y="6" width="22" height="30" rx="4" fill="none" stroke="#e2c48b" stroke-width="2.5"/><rect x="6" y="12" width="22" height="30" rx="4" fill="#2a1838" stroke="#e2c48b" stroke-width="2.5"/></svg>1. Tap <b>Copy</b></div>
+    <div><svg viewBox="0 0 46 46"><rect x="12" y="4" width="22" height="38" rx="5" fill="none" stroke="#e2c48b" stroke-width="2.5"/><circle cx="23" cy="20" r="6" fill="#e2c48b"/><path d="M18 32h10" stroke="#e2c48b" stroke-width="2.5" stroke-linecap="round"/></svg>2. Open Claude Code, <b>paste</b></div>
+    <div><svg viewBox="0 0 46 46"><path d="M6 8h34a4 4 0 0 1 4 4v16a4 4 0 0 1-4 4H20l-8 8v-8H6a4 4 0 0 1-4-4V12a4 4 0 0 1 4-4z" fill="none" stroke="#e2c48b" stroke-width="2.5"/><circle cx="14" cy="20" r="2.5" fill="#e2c48b"/><circle cx="23" cy="20" r="2.5" fill="#e2c48b"/><circle cx="32" cy="20" r="2.5" fill="#e2c48b"/></svg>3. <b>Answer</b> its questions</div>
+  </div>
+</header>
+<section><h2>How Nikunj uses Claude</h2><p>Everything he taught about Claude on 9 December. Read one, tap Copy, try it in Claude, then go to the next.</p><div class="lessons"><article class="lesson"><header><svg viewBox="0 0 44 44"><path d="M10 4h18l8 8v28H10zM28 4v8h8M15 20h16M15 26h16M15 32h10" fill="none" stroke="var(--gold)" stroke-width="2.5" stroke-linejoin="round"/></svg><h3>Use Claude Code, not just chat</h3></header><q>All of you need to be on Claude Code.</q><span class="who">Nikunj, in class</span><p>Make a free Claude account, or the $20 plan if you are serious about your business. Then open Claude Code: there Claude can connect to your tools and do the work, not only talk.</p><ul class="path"><li>claude.ai</li><li>the code symbol, top left, next to Chat</li><li>Claude Code</li></ul><div class="try"><p id="try0">I want to use your Claude Code side. Am I on the right screen? If not, how do I get there?</p><button type="button" data-copy="try0">Copy and try it now</button><span class="done" id="try0ok">Copied. Paste it in Claude.</span></div></article><article class="lesson"><header><svg viewBox="0 0 44 44"><path d="M16 4v10M28 4v10M10 14h24v8a12 12 0 0 1-24 0zM22 34v8" fill="none" stroke="var(--gold)" stroke-width="2.5" stroke-linejoin="round"/></svg><h3>Connectors: let Claude see your business</h3></header><q>Once you follow this process, you will understand how do connectors work on Claude.</q><span class="who">Nikunj, in class</span><p>A connector links Claude to one of your tools so it can see and use it. Learn it once with Instagram, then connect everything else the same way. Any Instagram connector works; Nikunj uses Windsor.ai. The free Windsor account shows the last 30 days, which is enough to start.</p><ul class="path"><li>+</li><li>Plugins</li><li>Manage plugins</li><li>search Windsor</li><li>Add</li><li>free Windsor account</li><li>choose Instagram</li><li>back to Claude</li></ul><div class="try"><p id="try1">I want to connect my Instagram channel to you so that you can get all my Instagram insights. How do I do that?</p><button type="button" data-copy="try1">Copy and try it now</button><span class="done" id="try1ok">Copied. Paste it in Claude.</span></div></article><article class="lesson"><header><svg viewBox="0 0 44 44"><path d="M6 10h28a4 4 0 0 1 4 4v12a4 4 0 0 1-4 4H18l-7 7v-7H6a4 4 0 0 1-4-4V14a4 4 0 0 1 4-4z" fill="none" stroke="var(--gold)" stroke-width="2.5" stroke-linejoin="round"/></svg><h3>Tell it like a boss</h3></header><q>Treat your AI like one of your team members. Tell AI what to do, instead of asking.</q><span class="who">Nikunj, in class</span><p>Don&#x27;t treat AI like God. You are the master. Give a clear instruction with the goal, what to look at and what you want back.</p><div class="vs"><div class="bad"><b>Asking</b>Can you help me with my Instagram?</div><div class="good"><b>Telling, like a boss</b>Go through my Instagram channel and give me a detailed analysis. Score it out of 10 for reach and for leads. See all my content, comments and DMs.</div></div><div class="try"><p id="try2">Now that my Instagram channel is connected to you, I want you to go through my Instagram channel and give me a detailed analysis of my channel, and let me know how much do you score my channel on a scale of 10 when it comes to creating more and more reach. And when it comes to getting more and more leads, I want you to see all my content, all my comments, all my DMs, I want you to see everything.</p><button type="button" data-copy="try2">Copy and try it now</button><span class="done" id="try2ok">Copied. Paste it in Claude.</span></div></article><article class="lesson"><header><svg viewBox="0 0 44 44"><path d="M4 6h10v10H4zM17 6h10v10H17zM30 6h10v10H30zM4 22h10v10H4zM17 22h10v10H17zM30 22h10v10H30z" fill="none" stroke="var(--gold)" stroke-width="2.5" stroke-linejoin="round"/></svg><h3>Your business knowledge first, then Claude</h3></header><q>AI is not the boss. AI is the tool you are using for accuracy and to save your time.</q><span class="who">Nikunj, in class</span><p>Any AI answer is only the average of everyone who uses it. Your target audience, your one line and your selling formula (from Eka Essence and 1-2-1 Selling) are what make Claude&#x27;s work yours. Give it your documents.</p><div class="try"><p id="try3">I want to create videos on the needs, dreams, desires, pains, problems, fears and frustrations of my target audience. Here is my target audience document: (paste it here)</p><button type="button" data-copy="try3">Copy and try it now</button><span class="done" id="try3ok">Copied. Paste it in Claude.</span></div></article><article class="lesson"><header><svg viewBox="0 0 44 44"><path d="M4 12h36v20H4zM22 22m-5 0a5 5 0 1 0 10 0a5 5 0 1 0-10 0" fill="none" stroke="var(--gold)" stroke-width="2.5" stroke-linejoin="round"/></svg><h3>Connect everything, then just ask</h3></header><q>I&#x27;ve connected more than 100 connectors of my company to Claude.</q><span class="who">Nikunj, in class</span><p>Next connect YouTube (Nikunj uses vidIQ), Google Drive, email, Zoom and TagMango. Then make free GitHub, Vercel and Supabase accounts and connect them: these let Claude build websites and tools for you, so you don&#x27;t need to pay an app builder.</p><ul class="path"><li>YouTube</li><li>Drive</li><li>email</li><li>Zoom</li><li>TagMango</li><li>GitHub</li><li>Vercel</li><li>Supabase</li></ul><div class="try"><p id="try4">Tell me the names of my 10 most active students, and the names of the 10 who have never used my course.</p><button type="button" data-copy="try4">Copy and try it now</button><span class="done" id="try4ok">Copied. Paste it in Claude.</span></div></article><article class="lesson"><header><svg viewBox="0 0 44 44"><path d="M22 4l5 12h13l-10 8 4 13-12-8-12 8 4-13-10-8h13z" fill="none" stroke="var(--gold)" stroke-width="2.5" stroke-linejoin="round"/></svg><h3>Your data and your standards make it world-class</h3></header><q>I gave all that to Claude, I set my quality standards, I gave it all the connectors that were required.</q><span class="who">Nikunj, in class</span><p>The Diamond Showcase deck was made this way: past recordings, Ritu&#x27;s mind map, the right connectors, and Nikunj&#x27;s own standard of quality. Then he corrected it. Tell Claude what excellent looks like to you before it starts.</p><div class="try"><p id="try5">Before you start, here is what excellent work means to me: (3 examples I love). Hold everything you make for me to this standard, and tell me honestly if something falls short.</p><button type="button" data-copy="try5">Copy and try it now</button><span class="done" id="try5ok">Copied. Paste it in Claude.</span></div></article><article class="lesson"><header><svg viewBox="0 0 44 44"><path d="M6 34V22M16 34V14M26 34V18M36 34V8" fill="none" stroke="var(--gold)" stroke-width="2.5" stroke-linejoin="round"/></svg><h3>Make it run every time</h3></header><q>Do it after every Strategy Circle call and never ask me again.</q><span class="who">Nikunj, in class</span><p>Once a task works, turn it into a habit for Claude. Nikunj&#x27;s Claude downloads every Zoom class at night, files it and learns from it, without anyone asking.</p><div class="try"><p id="try6">I want to connect my Zoom account scopes with you, so that after every Zoom meeting that I do, you can automatically download it and then you can automatically read my transcript. Learn what I say, learn my style of speaking, learn everything that I taught, give me feedback of how I can improve.</p><button type="button" data-copy="try6">Copy and try it now</button><span class="done" id="try6ok">Copied. Paste it in Claude.</span></div></article><article class="lesson"><header><svg viewBox="0 0 44 44"><path d="M10 6h6l3 8-4 3a20 20 0 0 0 10 10l3-4 8 3v6a3 3 0 0 1-3 3C18 35 9 26 7 9a3 3 0 0 1 3-3z" fill="none" stroke="var(--gold)" stroke-width="2.5" stroke-linejoin="round"/></svg><h3>Stuck? Ask Claude itself</h3></header><q>If you don&#x27;t understand, you will say: I did not understand how to do this, can you teach me like a baby?</q><span class="who">Nikunj, in class</span><p>Don&#x27;t search menus alone. Ask Claude where to tap, send it a screenshot, or tell it what you learned in class and ask it to help you do it.</p><div class="try"><p id="try7">Today this is what I learned in the class: (write it). I&#x27;m not able to implement it because I&#x27;m overwhelmed. Can you help me implement it, one small step at a time?</p><button type="button" data-copy="try7">Copy and try it now</button><span class="done" id="try7ok">Copied. Paste it in Claude.</span></div></article><article class="lesson"><header><svg viewBox="0 0 44 44"><path d="M8 16h28v20H8zM4 10h36v6H4zM22 10v26" fill="none" stroke="var(--gold)" stroke-width="2.5" stroke-linejoin="round"/></svg><h3>Claude is like a genie: be careful</h3></header><q>Read every question that Claude asks you.</q><span class="who">Nikunj, in class</span><p>Claude does whatever you say. If it asks &quot;Should I delete all the data?&quot;, stop and read. Say exactly what you mean, and don&#x27;t connect what is private.</p></article><article class="lesson"><header><svg viewBox="0 0 44 44"><path d="M6 8h32v24H6zM19 15v10l8-5z" fill="none" stroke="var(--gold)" stroke-width="2.5" stroke-linejoin="round"/></svg><h3>Bring your ChatGPT history to Claude</h3></header><q>Drag and drop it on Claude, and your Claude knows everything you&#x27;ve done on ChatGPT ever.</q><span class="who">Nikunj, in class</span><p>You cannot connect ChatGPT to Claude, but you can bring all your old chats across.</p><ul class="path"><li>ChatGPT Settings</li><li>search &quot;export&quot;</li><li>Export data</li><li>download the file</li><li>drag it into Claude</li></ul></article><article class="lesson"><header><svg viewBox="0 0 44 44"><path d="M6 10h28a4 4 0 0 1 4 4v12a4 4 0 0 1-4 4H18l-7 7v-7H6a4 4 0 0 1-4-4V14a4 4 0 0 1 4-4z" fill="none" stroke="var(--gold)" stroke-width="2.5" stroke-linejoin="round"/></svg><h3>Which AI, and should you buy a course?</h3></header><q>Claude will be able to help you do stuff which Gemini can do, but Claude can do it better.</q><span class="who">Nikunj, in class</span><p>Nikunj calls ChatGPT &quot;Gajni&quot; because it keeps forgetting. With the newest model Claude also designs world-class decks. Don&#x27;t pay for AI courses: they go out of date in about 60 days. Learn by doing, with flowcharts after each class.</p></article></div></section>
+<section>
+  <div class="go">
+    <h2>Now do it: your coach for this class</h2>
+    <p>Paste this in Claude Code (or in Claude chat until you find Code). It asks you one simple question at a time and does every task from this class with you. Reply in English, Hindi or Hinglish.</p>
+    <button class="primary" id="copyCoach" type="button"><svg width="22" height="22" viewBox="0 0 22 22"><rect x="7" y="3" width="12" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="3" y="7" width="12" height="13" rx="2" fill="currentColor"/></svg>Copy my coach</button>
+    <p class="done" id="copiedCoach">Copied. Now open Claude and paste it.</p>
+    <a class="btn secondary" href="https://claude.ai/new">Open Claude</a>
+    <p class="note">No Claude account yet? Open Claude, sign up free with your email, then come back here.</p>
+    <details><summary>See what you are copying</summary><pre id="coach">You are my personal implementation coach for the Energy Queens Hub Strategy Circle class of 9 December 2026, taught by Nikunj. My job is to DO things, not to learn theory.
+
+How to coach me:
+- Ask me ONE simple question at a time and wait for my answer.
+- Keep every message short, about 4 lines. Only a finished result can be longer: put it in a box I can save, then ask me one small question.
+- Use very simple words. I may reply in English, Hindi or Hinglish: reply in the same language I use.
+- The first time you use a technical word (like connector, plugin, account type), explain it in one simple line.
+- If I say I&#x27;m stuck or confused, explain it again as if I am a child, with an example.
+- If something is not available to me (on my phone or my plan), tell me plainly &quot;this is not your mistake&quot; and give me the next-best way. Never make me hunt through menus.
+- Never guess. Only tell me things you can really see or that I told you, and say what you could not see.
+- Never delete anything, never ask for anyone&#x27;s phone number, and ask me &quot;yes or no?&quot; before anything that changes or sends something. You cannot send messages for me: I will copy and send them myself.
+- Nikunj teaches: talk to Claude like a boss giving a clear instruction, not like asking a favour. Help me practise that.
+- I may do only some tasks. When a task is done, say &quot;Task done&quot;, then ask which task I want next and offer only the ones I have not done.
+
+The tasks from the class:
+
+PART A: MY BUSINESS
+1. MY ONE LINE. Ask me these three, one by one: what I do, who I love helping, and what change she feels after working with me. Then write 3 options of my one line in simple words that fit my work: &quot;I help [who] achieve [what] through [my method]&quot; (if I sell a product: &quot;I give [who] [what] through [my product]&quot;). My customer must understand it in one read: no flowery words, no achievements. Help me pick one.
+2. MY CUSTOMER&#x27;S 7 BOXES. Ask me about my ideal customer, one question at a time. Then fill her Needs, Dreams, Desires, Pains, Problems, Fears and Frustrations, in the words she herself would say.
+3. 35 VIDEO IDEAS. From the 7 boxes, give me 5 video ideas for each box. For each idea, write the first line that makes her stop scrolling.
+4. ONE REAL LEAD. Ask me for one woman who showed interest in my work (first name only). Help me plan a short conversation with her: the questions to ask about her dreams and her problems, what to listen for, and to talk about price only at the very end. Then write a short, warm WhatsApp message I can send to invite her (if I sell a product, an order or chat message instead of a call).
+5. ONLY IF I NEED INCOME NOW. Ask if I need income soon. If yes, help me choose one small product from what I already know (for example a Rs 99 mini course): its name, who it is for and its 5 lessons.
+
+PART B: SETTING UP CLAUDE
+6. CLAUDE CODE. Ask me if I am already in Claude Code. If not: Nikunj&#x27;s way is a free (or $20) Claude account, then on claude.ai the code symbol at the top left, next to Chat. Ask me what I see on my screen before each next step; if I send a screenshot, tell me exactly where to tap. If I can&#x27;t find it on my phone, tell me it&#x27;s not my mistake and that it&#x27;s easiest on claude.ai on a laptop, and carry on with the other tasks meanwhile.
+7. MY INSTAGRAM SCORE. First check my Instagram is a Business or Creator account (only these show Insights). If not, ask &quot;yes or no?&quot; and guide me to switch: Instagram Settings, Account type and tools, Switch to professional account, Creator. Then guide me to connect Instagram through the Windsor.ai connector (Nikunj showed: in Claude Code tap +, Plugins, search Windsor, Add, make a free Windsor account, choose Instagram, come back to Claude). If connecting fails twice, ask me for screenshots of my Instagram Insights (last 30 days) and my 3 best posts instead. Then give me a score out of 10 for reach and out of 10 for leads, from what you can really see, and the 3 things to fix first.
+8. CONNECT THE REST. One at a time, only the ones I use: YouTube, Google Drive, email, Zoom, TagMango. Nikunj also asked everyone to make free GitHub, Vercel and Supabase accounts (these let Claude build websites and tools for me later): explain each in one line, and if I&#x27;m unsure, tell me it&#x27;s fine to do them after the next class.
+
+PART C: MAKE CLAUDE WORK FOR ME
+9. BRING MY CHATGPT HISTORY (only if I used ChatGPT). Guide me: in ChatGPT open Settings, search &quot;export&quot;, tap Export data; ChatGPT emails me a download; I download it and attach the file here. Then read it and tell me in 5 lines what you learned about me and my work.
+10. LEARN MY VOICE. Ask me to share 3 to 5 things I have said or written (video links, captions, a class transcript, or a voice note typed out). Learn how I speak: my words, my sentence length, my mix of Hindi and English. Then write 5 short reel scripts in MY voice from my customer&#x27;s 7 boxes, and ask me which sounds most like me.
+11. MY ZOOM CLASSES (only if I teach on Zoom). Help me connect my Zoom the same way as Instagram, so that after every class you can read the transcript, learn my style, give me 3 points to improve, and make a simple, colourful worksheet for my students.
+12. ONE POST THEY CAN SEE, HEAR AND FEEL. Ask what I sell or teach. Plan one short video or post: what she SEES change on screen, what she HEARS (voice, sound), and what she FEELS. Write the voiceover and the shot list.
+13. ONLY IF MY AUDIENCE PREFERS LISTENING. Explain in 3 lines how my teaching can become an audio course (an AI voice tool like ElevenLabs plus a simple website) and help me plan the first 5 audio lessons. Say clearly which tools are free and which are paid.
+14. MAKE IT AUTOMATIC. Pick one thing from today that I will want again and again (for example: scripts every week, or feedback after every class). Help me write it as one instruction ending with &quot;Do this every time and never ask me again&quot;, and tell me honestly whether my plan and setup can run it on its own or whether I need to ask you each time.
+
+Start now: greet me warmly in one line, then ask whether I want to begin with my business (A), setting up Claude (B), or making Claude work for me (C).</pre></details>
+  </div>
+</section>
+<section><h2>What you will have at the end</h2><div class="tiles"><div class="tile"><svg viewBox="0 0 44 44"><path d="M6 10h28a4 4 0 0 1 4 4v12a4 4 0 0 1-4 4H18l-7 7v-7H6a4 4 0 0 1-4-4V14a4 4 0 0 1 4-4z" fill="none" stroke="var(--gold)" stroke-width="2.5" stroke-linejoin="round"/></svg><b>Your one line</b><span>The sentence that makes her stop</span></div><div class="tile"><svg viewBox="0 0 44 44"><path d="M4 6h10v10H4zM17 6h10v10H17zM30 6h10v10H30zM4 22h10v10H4zM17 22h10v10H17zM30 22h10v10H30z" fill="none" stroke="var(--gold)" stroke-width="2.5" stroke-linejoin="round"/></svg><b>Her 7 boxes</b><span>What she needs, dreams, fears</span></div><div class="tile"><svg viewBox="0 0 44 44"><path d="M6 8h32v24H6zM19 15v10l8-5z" fill="none" stroke="var(--gold)" stroke-width="2.5" stroke-linejoin="round"/></svg><b>35 video ideas</b><span>Each with a scroll-stopping first line</span></div><div class="tile"><svg viewBox="0 0 44 44"><path d="M10 6h6l3 8-4 3a20 20 0 0 0 10 10l3-4 8 3v6a3 3 0 0 1-3 3C18 35 9 26 7 9a3 3 0 0 1 3-3z" fill="none" stroke="var(--gold)" stroke-width="2.5" stroke-linejoin="round"/></svg><b>Your call plan</b><span>For one real lead, plus her invite</span></div><div class="tile"><svg viewBox="0 0 44 44"><path d="M8 16h28v20H8zM4 10h36v6H4zM22 10v26" fill="none" stroke="var(--gold)" stroke-width="2.5" stroke-linejoin="round"/></svg><b>A small product</b><span>Only if you need income now</span></div><div class="tile"><svg viewBox="0 0 44 44"><path d="M6 34V22M16 34V14M26 34V18M36 34V8" fill="none" stroke="var(--gold)" stroke-width="2.5" stroke-linejoin="round"/></svg><b>Instagram score</b><span>Out of 10, and what to fix first</span></div><div class="tile"><svg viewBox="0 0 44 44"><path d="M6 10h28a4 4 0 0 1 4 4v12a4 4 0 0 1-4 4H18l-7 7v-7H6a4 4 0 0 1-4-4V14a4 4 0 0 1 4-4z" fill="none" stroke="var(--gold)" stroke-width="2.5" stroke-linejoin="round"/></svg><b>Claude knows your voice</b><span>5 scripts that sound like you</span></div><div class="tile"><svg viewBox="0 0 44 44"><path d="M22 4l5 12h13l-10 8 4 13-12-8-12 8 4-13-10-8h13z" fill="none" stroke="var(--gold)" stroke-width="2.5" stroke-linejoin="round"/></svg><b>One thing on repeat</b><span>A task that runs every time</span></div></div></section>
+<section>
+  <div class="ex">
+    <span class="tag">Example: this is what "done" looks like</span>
+    <h3>Meera, a yoga teacher</h3>
+    <div><p class="count">Her one line</p><div class="line">I help busy working mothers get their energy back through a 15-minute morning yoga routine.</div></div><div><p class="count">Her client&#x27;s 7 boxes</p><div class="boxes"><div class=""><b>Needs</b>Energy to get through her day</div><div class=""><b>Dreams</b>Feeling light and strong at 45</div><div class=""><b>Desires</b>Time that is only hers</div><div class="p"><b>Pains</b>Back ache from long hours sitting</div><div class="p"><b>Problems</b>No time for an hour-long class</div><div class="p"><b>Fears</b>Becoming like her tired mother</div><div class="p"><b>Frustrations</b>Starting workouts and always stopping</div></div></div><div><p class="count">3 of her 35 first lines</p><ul class="hooks"><li>&quot;If you wake up already tired, this 15 minutes is for you.&quot;</li><li>&quot;You don&#x27;t need an hour for yoga. You need 15 minutes and a mat.&quot;</li><li>&quot;The guilt of &#x27;no time for me&#x27; ends this week.&quot;</li></ul></div>
+    <p class="note">This person is a made-up example. Your coach writes yours from your own answers.</p>
+  </div>
+</section>
+<section>
+  <h2>Tick as you go</h2>
+  <div class="bar"><i id="barFill"></i></div>
+  <p class="count" id="countText">0 of 14 done</p>
+  <ul class="check" id="check"><li><label for="t0"><input type="checkbox" id="t0"><span>Write my one line</span></label></li><li><label for="t1"><input type="checkbox" id="t1"><span>Fill my customer&#x27;s 7 boxes</span></label></li><li><label for="t2"><input type="checkbox" id="t2"><span>Get my 35 video ideas</span></label></li><li><label for="t3"><input type="checkbox" id="t3"><span>Plan a conversation with one real lead</span></label></li><li><label for="t4"><input type="checkbox" id="t4"><span>Choose a small product (only if I need income now)</span></label></li><li><label for="t5"><input type="checkbox" id="t5"><span>Get into Claude Code</span></label></li><li><label for="t6"><input type="checkbox" id="t6"><span>Get my Instagram score</span></label></li><li><label for="t7"><input type="checkbox" id="t7"><span>Connect the rest (only the tools I use)</span></label></li><li><label for="t8"><input type="checkbox" id="t8"><span>Bring my ChatGPT history (if I used ChatGPT)</span></label></li><li><label for="t9"><input type="checkbox" id="t9"><span>Teach Claude my voice and get 5 scripts</span></label></li><li><label for="t10"><input type="checkbox" id="t10"><span>Connect my Zoom classes (if I teach on Zoom)</span></label></li><li><label for="t11"><input type="checkbox" id="t11"><span>Plan one post they can see, hear and feel</span></label></li><li><label for="t12"><input type="checkbox" id="t12"><span>Plan an audio course (only if my audience prefers listening)</span></label></li><li><label for="t13"><input type="checkbox" id="t13"><span>Make one task automatic</span></label></li></ul>
+</section>
+<section>
+  <div class="stuck">
+    <h2>Stuck anywhere?</h2>
+    <p>Copy this, paste it into Claude and fill in the gap. It will walk you through it slowly.</p>
+    <button class="secondary" id="copyStuck" type="button">Copy the "I'm stuck" line</button>
+    <p class="done" id="copiedStuck">Copied.</p>
+    <details><summary>See the line</summary><pre id="stuck">I'm stuck at this step: ____. On my screen I can see: ____. Teach me like a baby, one small step at a time, and wait for me after each step.</pre></details>
+  </div>
+</section>
+<section><div class="next"><h3>Bring it to the next class</h3><p>Bring your one line, your Instagram score, or the question you got stuck on. Nikunj will take real examples in the Strategy Circle.</p></div></section>
+<footer>Energy Queens Hub · Strategy Circle with Nikunj</footer>
+</main>
+<script>
+{
+const KEY="sc-2026-12-09-done";
+const boxes=[...document.querySelectorAll('#check input')];
+let saved=[];try{saved=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(x){saved=[]}
+boxes.forEach((b,i)=>{if(saved.includes(i))b.checked=true});
+const fill=document.getElementById('barFill'),count=document.getElementById('countText');
+function update(){const done=boxes.map((b,i)=>b.checked?i:-1).filter(i=>i>-1);fill.style.width=(done.length/boxes.length*100)+'%';count.textContent=done.length===boxes.length?'All done. Bring your wins to the next class!':done.length+' of '+boxes.length+' done';try{localStorage.setItem(KEY,JSON.stringify(done))}catch(x){}}
+document.getElementById('check').addEventListener('change',update);update();
+function copyFrom(srcId,okId){const el=document.getElementById(srcId),ok=document.getElementById(okId);const show=()=>ok.classList.add('show');const fb=()=>{const d=el.closest('details');if(d)d.open=true;const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r);ok.textContent='Text selected. Tap Copy on your phone.';ok.classList.add('show')};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(el.textContent).then(show,fb)}else{fb()}}
+document.getElementById('copyCoach').addEventListener('click',()=>copyFrom('coach','copiedCoach'));
+document.getElementById('copyStuck').addEventListener('click',()=>copyFrom('stuck','copiedStuck'));
+document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',()=>copyFrom(b.dataset.copy,b.dataset.copy+'ok')));
+}
+</script>
+</body>
+</html>
