@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Do it with me · Strategy Circle 26 December</title>
+<meta name="claude:search" content="A phone page that helps a member put one class into action. She copies a ready-made coach prompt, pastes it into Claude, and Claude walks her through each task one question at a time. The page shows what she will have at the end, a finished example, a tick list that remembers progress, and a copy line for when she gets stuck. Like a guided homework kit or a step-by-step action plan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Outfit:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fbf8fc,#140e18);--card:light-dark(#ffffff,#1f1726);--soft:light-dark(#f1e9f6,#2a2032);
+--ink:light-dark(#2a1838,#f3edf7);--body:light-dark(#4b3b58,#d5cadd);--mute:light-dark(#83769a,#a397ad);
+--plum:#2a1838;--gold:light-dark(#a9782a,#e0bc78);--goldbg:light-dark(#f6ebd5,#3a2e1e);--rose:light-dark(#b8426d,#e982a8);--rosebg:light-dark(#f9e3ec,#3a2030);
+--ok:light-dark(#2f7d5b,#7cd0a6);--line:light-dark(#e4d9ec,#372c40);
+--fd:"Fraunces",Georgia,serif;--fb:"Outfit","Segoe UI",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--body);font:17px/1.55 var(--fb);overflow-x:clip}
+main{max-width:640px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px)) 48px max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--fd);color:var(--ink);font-weight:600;line-height:1.08;margin:0;text-wrap:balance}
+p{margin:0}
+.hero{background:var(--plum);color:#fff;margin:0 calc(-1*max(16px,env(safe-area-inset-left,0px)));padding:28px max(20px,env(safe-area-inset-left,0px)) 30px;display:grid;gap:14px}
+.hero small{color:#e2c48b;font-weight:600;font-size:14px}
+.hero h1{color:#fff;font-size:clamp(34px,9vw,48px)}
+.hero h1 em{color:#e2c48b;font-weight:400}
+.hero p{color:#ece3f2;font-size:17px;max-width:34ch}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:6px}
+.how div{background:rgba(255,255,255,.08);border-radius:16px;padding:12px 8px;text-align:center;font-size:14px;line-height:1.3;color:#fff}
+.how svg{width:46px;height:46px;display:block;margin:0 auto 6px}
+section{margin-top:28px;display:grid;gap:14px}
+h2{font-size:26px}
+.go{display:grid;gap:10px;background:var(--card);border:2px solid var(--gold);border-radius:22px;padding:18px}
+button,.btn{font:600 18px var(--fb);border:0;border-radius:16px;min-height:56px;padding:12px 18px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;text-decoration:none}
+.primary{background:var(--gold);color:#1b1022}
+.secondary{background:var(--plum);color:#fff}
+:root[data-theme=dark] .secondary{background:#3a2a48}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .secondary{background:#3a2a48}}
+button:focus-visible,.btn:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+.note{font-size:14px;color:var(--mute);text-align:center}
+.done{display:none;color:var(--ok);font-weight:600;text-align:center;font-size:15px}
+.done.show{display:block}
+details{background:var(--soft);border-radius:14px;padding:12px 14px}
+summary{cursor:pointer;font-weight:600;color:var(--ink);min-height:28px}
+pre{white-space:pre-wrap;font:14px/1.5 ui-monospace,Menlo,monospace;color:var(--ink);margin:10px 0 0;max-height:320px;overflow:auto}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tile{background:var(--card);border-radius:18px;padding:14px;display:grid;gap:6px;box-shadow:0 1px 0 var(--line)}
+.tile svg{width:44px;height:44px}
+.tile b{color:var(--ink);font-size:16px;line-height:1.25}
+.tile span{font-size:14px;line-height:1.35;color:var(--mute)}
+.ex{background:var(--card);border-radius:22px;padding:18px;display:grid;gap:14px;border:1px dashed var(--line)}
+.ex .tag{justify-self:start;background:var(--rosebg);color:var(--rose);font-weight:600;font-size:13px;border-radius:999px;padding:3px 12px}
+.ex h3{font-size:20px}
+.line{background:var(--goldbg);border-radius:14px;padding:12px 14px;color:var(--ink);font-size:17px;line-height:1.45}
+.boxes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.boxes div{border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.35;background:var(--soft)}
+.boxes div b{display:block;font-size:13px;color:var(--ink)}
+.boxes .p{background:var(--rosebg)}
+.hooks{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.hooks li{background:var(--soft);border-radius:12px;padding:10px 12px;font-size:15px;color:var(--ink)}
+.check{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.check label{display:grid;grid-template-columns:32px 1fr;gap:12px;align-items:center;background:var(--card);border-radius:16px;padding:12px 14px;min-height:56px;cursor:pointer;box-shadow:0 1px 0 var(--line);color:var(--ink);font-size:16px;line-height:1.3}
+.check input{width:28px;height:28px;accent-color:var(--gold);margin:0}
+.check input:checked + span{color:var(--mute);text-decoration:line-through}
+.bar{height:12px;background:var(--soft);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--gold);border-radius:99px;transition:width .3s}
+.count{font-size:15px;color:var(--mute)}
+.stuck{background:var(--rosebg);border-radius:22px;padding:18px;display:grid;gap:12px}
+.stuck p{color:var(--ink)}
+.next{background:var(--plum);color:#fff;border-radius:22px;padding:18px;display:grid;gap:6px}
+.next h3{color:#e2c48b;font-size:20px}
+.next p{color:#ece3f2;font-size:16px}
+footer{margin-top:24px;text-align:center;font-size:13px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+.lessons{display:grid;gap:12px;counter-reset:l}
+.lesson{background:var(--card);border-radius:20px;padding:16px;display:grid;gap:10px;box-shadow:0 1px 0 var(--line);counter-increment:l}
+.lesson header{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:center}
+.lesson header svg{width:44px;height:44px;background:var(--goldbg);border-radius:12px;padding:6px}
+.lesson h3{font-size:20px}
+.lesson h3::before{content:counter(l) ". ";color:var(--gold)}
+.lesson q{font-family:var(--fd);font-style:italic;color:var(--ink);font-size:17px;line-height:1.4;border-left:3px solid var(--gold);padding-left:12px;quotes:"\201C" "\201D"}
+.lesson .who{font-size:13px;color:var(--mute);margin-top:-6px;padding-left:15px}
+.path{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0;padding:0;list-style:none}
+.path li{background:var(--soft);color:var(--ink);border-radius:999px;padding:5px 12px;font-size:14px;font-weight:500}
+.path li:not(:last-child)::after{content:"→";margin-left:8px;color:var(--gold);font-weight:700}
+.vs{display:grid;gap:8px}
+.vs div{border-radius:12px;padding:10px 12px;font-size:15px;line-height:1.4;color:var(--ink)}
+.vs .bad{background:var(--rosebg)}.vs .good{background:var(--goldbg)}
+.vs b{display:block;font-size:12px;letter-spacing:.02em}
+.try{display:grid;gap:8px;background:var(--soft);border-radius:14px;padding:12px}
+.try p{font-size:15px;color:var(--ink);line-height:1.45;font-family:ui-monospace,Menlo,monospace;white-space:pre-wrap}
+.try button{min-height:44px;font-size:15px;background:var(--plum);color:#fff;border-radius:12px}
+.try .done{font-size:14px}
+.start{background:var(--goldbg);border-radius:20px;padding:16px;display:grid;gap:10px}
+.start h2{font-size:22px}
+.start ol{margin:0;padding-left:1.3em;display:grid;gap:6px;color:var(--ink)}
+.start small{color:var(--body);font-size:14px;line-height:1.45}
+</style>
+</head>
+<body>
+<main>
+<header class="hero">
+  <small>Strategy Circle with Nikunj · 26 December</small>
+  <h1>Do it <em>with me</em></h1>
+  <p>First see 14 ways Nikunj uses AI, each with a line to try. Then your coach does the tasks from this class with you, one small step at a time. A free Claude account is enough to start.</p>
+  <div class="how">
+    <div><svg viewBox="0 0 46 46"><rect x="12" y="6" width="22" height="30" rx="4" fill="none" stroke="#e2c48b" stroke-width="2.5"/><rect x="6" y="12" width="22" height="30" rx="4" fill="#2a1838" stroke="#e2c48b" stroke-width="2.5"/></svg>1. Tap <b>Copy</b></div>
+    <div><svg viewBox="0 0 46 46"><rect x="12" y="4" width="22" height="38" rx="5" fill="none" stroke="#e2c48b" stroke-width="2.5"/><circle cx="23" cy="20" r="6" fill="#e2c48b"/><path d="M18 32h10" stroke="#e2c48b" stroke-width="2.5" stroke-linecap="round"/></svg>2. Open Claude, <b>paste</b></div>
+    <div><svg viewBox="0 0 46 46"><path d="M6 8h34a4 4 0 0 1 4 4v16a4 4 0 0 1-4 4H20l-8 8v-8H6a4 4 0 0 1-4-4V12a4 4 0 0 1 4-4z" fill="none" stroke="#e2c48b" stroke-width="2.5"/><circle cx="14" cy="20" r="2.5" fill="#e2c48b"/><circle cx="23" cy="20" r="2.5" fill="#e2c48b"/><circle cx="32" cy="20" r="2.5" fill="#e2c48b"/></svg>3. <b>Answer</b> its questions</div>
+  </div>
+</header>
+<section>
+  <div class="start">
+    <h2>No Claude account? Start here (2 minutes)</h2>
+    <ol>
+      <li>Open <b>claude.ai</b> (or the Claude app on your phone).</li>
+      <li>Tap <b>Sign up</b>, then continue with Google or your email.</li>
+      <li>Type the code Claude emails you, then your name.</li>
+      <li>Done. Come back to this page.</li>
+    </ol>
+    <a class="btn secondary" href="https://claude.ai/login">Make my free Claude account</a>
+    <small><b>Free is enough to start:</b> chat, connecting your apps and everything on this page work on the free plan. <b>Claude Code</b> comes with Pro (₹2,000 a month on the annual plan, or ₹2,399 billed monthly, Claude&#x27;s price on 14 Dec 2026). Start free, move to Pro when you are ready.</small>
+    <small><b>If Claude says you have reached your limit,</b> come back in a few hours. Your chat stays exactly where you left it.</small>
+  </div>
+</section>
+<section><h2>How Nikunj uses AI</h2><p>Everything he taught about AI on 26 December. Read one, tap Copy, try it, then go to the next. Most work in free Claude chat; the ones for Skydive say so.</p><div class="lessons"><article class="lesson"><header><svg viewBox="0 0 44 44"><path d="M22 4l5 12h13l-10 8 4 13-12-8-12 8 4-13-10-8h13z" fill="none" stroke="var(--gold)" stroke-width="2.5" stroke-linejoin="round"/></svg><h3>You are the master, not the AI</h3></header><q>The user is the master, and all these AI tools are designed to tell you a yes.</q><span class="who">Nikunj, in class</span><p>ChatGPT, Claude, Grok: they agree with you too easily. So tell them to push back.</p><div class="vs"><div class="bad"><b>Asking</b>Which one should I do?</div><div class="good"><b>Telling, like a boss</b>Contradict me. Don&#x27;t just be a yes-man to me.</div></div><div class="try"><p id="try0">I need to choose between these two: (write them). I am leaning towards (which one), because (why). I want you to let me know what do you think I should do. Openly ask me any contradicting questions wherever you feel that I need to be given a blowback. If there is a contradiction which you can bring to me, please bring it forward, don&#x27;t just be a yes-man to me.</p><button type="button" data-copy="try0">Copy and try it now</button><span class="done" id="try0ok">Copied. Paste it in Claude.</span></div></article><article class="lesson"><header><svg viewBox="0 0 44 44"><path d="M6 10h28a4 4 0 0 1 4 4v12a4 4 0 0 1-4 4H18l-7 7v-7H6a4 4 0 0 1-4-4V14a4 4 0 0 1 4-4z" fill="none" stroke="var(--gold)" stroke-width="2.5" stroke-linejoin="round"/></svg><h3>Put your overthinking into the system</h3></header><q>This is one of the best ways to kill overthinking nowadays.</q><span class="who">Nikunj, in class</span><p>The AI does not have your answer. Its questions pull the answer out of you, because you are the one who answers them.</p><div class="try"><p id="try1">Contradict me. Fight with me on this decision: (write it). One question at a time. After 5 questions, tell me what my own answers are showing.</p><button type="button" data-copy="try1">Copy and try it now</button><span class="done" id="try1ok">Copied. Paste it in Claude.</span></div></article><article class="lesson"><header><svg viewBox="0 0 44 44"><path d="M16 4v10M28 4v10M10 14h24v8a12 12 0 0 1-24 0zM22 34v8" fill="none" stroke="var(--gold)" stroke-width="2.5" stroke-linejoin="round"/></svg><h3>Skydive: AI that uses your computer</h3></header><q>Anything and everything is possible, is what I&#x27;m saying.</q><span class="who">Nikunj, in class</span><p>In class Nikunj talked and the computer worked. That was Skydive, a feature inside the ChatGPT computer app: it sees your screen, clicks and types. It needs a computer and a paid plan. On 26 December 2026 OpenAI&#x27;s help page lists it for the Pro plans; some Plus members have a short free trial until 2 January 2027. Check your plan before you pay. No Skydive? Skip the cards that mention it and carry on.</p><ul class="path"><li>Install or update ChatGPT on your computer</li><li>Sign in</li><li>Skydive, bottom of the left menu, near your profile</li><li>Follow the prompts</li><li>Stop ends the task</li></ul><div class="try"><p id="try2">Help me find a recipe.</p><button type="button" data-copy="try2">Copy and try it now</button><span class="done" id="try2ok">Copied. Say or paste it in Skydive.</span></div></article><article class="lesson"><header><svg viewBox="0 0 44 44"><path d="M22 4l5 12h13l-10 8 4 13-12-8-12 8 4-13-10-8h13z" fill="none" stroke="var(--gold)" stroke-width="2.5" stroke-linejoin="round"/></svg><h3>Before you let AI touch your screen</h3></header><q>Everything was happening on the screen in front of you right now.</q><span class="who">Nikunj, in class</span><p>It can see what you can see. Close bank, family and private windows first. Type your own passwords, OTPs and card details yourself. Watch before anything is sent, paid or deleted.</p><div class="try"><p id="try3">Before you start: show me and wait for my yes before you send, buy, post or delete anything. If a password, OTP or card detail is needed, stop and I will type it myself.</p><button type="button" data-copy="try3">Copy and try it now</button><span class="done" id="try3ok">Copied. Say or paste it in Skydive.</span></div></article><article class="lesson"><header><svg viewBox="0 0 44 44"><path d="M6 8h32v24H6zM19 15v10l8-5z" fill="none" stroke="var(--gold)" stroke-width="2.5" stroke-linejoin="round"/></svg><h3>Tell it to edit your video</h3></header><q>Just finish the edit, and then come back to me.</q><span class="who">Nikunj, in class</span><p>Skydive found the video on his computer, looked for an editing app that was already there, opened it, removed the background noise and began cutting. Keep your original video safe and check the result before you post.</p><div class="try"><p id="try4">I want to edit this video, so that it reaches a level of the quality of Instagram. Edit it so that anybody who sees this video, they just love it, and they just want to watch this video till the very end. Keep my original file safe.</p><button type="button" data-copy="try4">Copy and try it now</button><span class="done" id="try4ok">Copied. Say or paste it in Skydive.</span></div></article><article class="lesson"><header><svg viewBox="0 0 44 44"><path d="M10 6h6l3 8-4 3a20 20 0 0 0 10 10l3-4 8 3v6a3 3 0 0 1-3 3C18 35 9 26 7 9a3 3 0 0 1 3-3z" fill="none" stroke="var(--gold)" stroke-width="2.5" stroke-linejoin="round"/></svg><h3>Give away the running-around jobs</h3></header><q>Once all of this is done, tell me what you need from me.</q><span class="who">Nikunj, in class</span><p>While he was in a meeting, his AI read the travel details, checked reviews, looked for concert tickets and copied a tool. The trick: give the budget, ask for the best one, and ask it to come back only when it is done.</p><div class="vs"><div class="bad"><b>Asking</b>Can you help me with my holiday?</div><div class="good"><b>Telling, like a boss</b>This is my budget. Tell me which is the best place I should go for.</div></div><div class="try"><p id="try5">Read all of these travel details and understand everything: (paste). Check the reviews, tell me which ones you really saw, and say so if you could not check. This is my budget: (amount). In this budget, tell me which is the best place I should go for, and why. Do not book anything.</p><button type="button" data-copy="try5">Copy and try it now</button><span class="done" id="try5ok">Copied. Paste it in Claude.</span></div></article><article class="lesson"><header><svg viewBox="0 0 44 44"><path d="M4 6h10v10H4zM17 6h10v10H17zM30 6h10v10H30zM4 22h10v10H4zM17 22h10v10H17zM30 22h10v10H30z" fill="none" stroke="var(--gold)" stroke-width="2.5" stroke-linejoin="round"/></svg><h3>Copy a tool you already made</h3></header><q>I want you to replicate that tool, make it exactly as it is, with the same logic, same flow</q><span class="who">Nikunj, in class</span><p>He had one tool for relationships and wanted the same one for money. He did not start again. Do this with your own quizzes, forms and pages.</p><div class="try"><p id="try6">Here is a tool I already made: (paste its questions, steps and results). I want you to replicate that tool, make it exactly as it is, with the same logic, same flow, for this new topic: (topic).</p><button type="button" data-copy="try6">Copy and try it now</button><span class="done" id="try6ok">Copied. Paste it in Claude.</span></div></article><article class="lesson"><header><svg viewBox="0 0 44 44"><path d="M10 4h18l8 8v28H10zM28 4v8h8M15 20h16M15 26h16M15 32h10" fill="none" stroke="var(--gold)" stroke-width="2.5" stroke-linejoin="round"/></svg><h3>A clean inbox</h3></header><q>I want my inbox to be totally clean today.</q><span class="who">Nikunj, in class</span><p>It can go through every email, sort out the general forwards and write the replies. He has it show him each reply and ask before it sends. In free Claude chat, paste the emails in and send the replies yourself.</p><div class="try"><p id="try7">I want my inbox to be totally clean today. I want to answer all the queries that have come to me. Here are the emails: (paste them, without phone numbers). Write each reply and show it to me, I will send it myself. List the general forwards separately.</p><button type="button" data-copy="try7">Copy and try it now</button><span class="done" id="try7ok">Copied. Paste it in Claude.</span></div></article><article class="lesson"><header><svg viewBox="0 0 44 44"><path d="M6 10h28a4 4 0 0 1 4 4v12a4 4 0 0 1-4 4H18l-7 7v-7H6a4 4 0 0 1-4-4V14a4 4 0 0 1 4-4z" fill="none" stroke="var(--gold)" stroke-width="2.5" stroke-linejoin="round"/></svg><h3>Ask it to teach you like a child</h3></header><q>I want you to explain to them as if you&#x27;re talking to people who understands no tech.</q><span class="who">Nikunj, in class</span><p>If tech scares you, the AI is also your tech teacher. Tell it how simple you want it.</p><div class="try"><p id="try8">I want to learn this: (write it). Explain it to me as if you&#x27;re talking to people who understands no tech. Write it step by step, in such a way that even an 8-year-old can follow it. One step at a time, and wait for me.</p><button type="button" data-copy="try8">Copy and try it now</button><span class="done" id="try8ok">Copied. Paste it in Claude.</span></div></article><article class="lesson"><header><svg viewBox="0 0 44 44"><path d="M6 34V22M16 34V14M26 34V18M36 34V8" fill="none" stroke="var(--gold)" stroke-width="2.5" stroke-linejoin="round"/></svg><h3>Stuck? Send it to find the way</h3></header><q>You only find out the solution.</q><span class="who">Nikunj, in class</span><p>When a tool says it cannot, he does not stop there. He tells it to go and find another way. You still say the final yes.</p><div class="vs"><div class="bad"><b>Asking</b>Oh, it is not possible?</div><div class="good"><b>Telling, like a boss</b>You find out the solution.</div></div><div class="try"><p id="try9">I was told this cannot be done: (write the job). Find 3 other ways to get it done and tell me the easiest one. Only come to me for what you cannot do yourself.</p><button type="button" data-copy="try9">Copy and try it now</button><span class="done" id="try9ok">Copied. Paste it in Claude.</span></div></article><article class="lesson"><header><svg viewBox="0 0 44 44"><path d="M4 12h36v20H4zM22 22m-5 0a5 5 0 1 0 10 0a5 5 0 1 0-10 0" fill="none" stroke="var(--gold)" stroke-width="2.5" stroke-linejoin="round"/></svg><h3>Too expensive? Ask for a free one</h3></header><q>Everything is available for free also, but there, you need to do a lot of coding.</q><span class="who">Nikunj, in class</span><p>He asked the AI itself for free choices and to compare their safety. One it found is Open Interpreter with Ollama. Free ones are harder to set up, and they also control your computer, so ask someone technical before you install one.</p><div class="try"><p id="try10">I feel this tool is too expensive: (name it). Give me 3-4 solutions which are free long-term. Let me know which is having the highest quality and good amount of reliability from the point of view of safety of my data and my privacy, and then suggest me the best one that I should go for.</p><button type="button" data-copy="try10">Copy and try it now</button><span class="done" id="try10ok">Copied. Paste it in Claude.</span></div></article><article class="lesson"><header><svg viewBox="0 0 44 44"><path d="M4 6h10v10H4zM17 6h10v10H17zM30 6h10v10H30zM4 22h10v10H4zM17 22h10v10H17zM30 22h10v10H30z" fill="none" stroke="var(--gold)" stroke-width="2.5" stroke-linejoin="round"/></svg><h3>Claude or Skydive?</h3></header><q>I use Claude for building my softwares, systems, deep analysis, repeatable tasks, stuff that can go on and on and on without me.</q><span class="who">Nikunj, in class</span><p>Skydive is for his day-to-day jobs, when he is busy and does not want to do them himself. Starting out? Start with free Claude chat, one job at a time.</p><div class="try"><p id="try11">Here are 5 jobs I do every week: (list them). Which ones can you do for me here, which need an AI that uses my computer, and which should stay with me?</p><button type="button" data-copy="try11">Copy and try it now</button><span class="done" id="try11ok">Copied. Paste it in Claude.</span></div></article><article class="lesson"><header><svg viewBox="0 0 44 44"><path d="M10 6h6l3 8-4 3a20 20 0 0 0 10 10l3-4 8 3v6a3 3 0 0 1-3 3C18 35 9 26 7 9a3 3 0 0 1 3-3z" fill="none" stroke="var(--gold)" stroke-width="2.5" stroke-linejoin="round"/></svg><h3>Practise the sales call that went wrong</h3></header><q>In that moment, you will get training.</q><span class="who">Nikunj, in class</span><p>Under the handling objections video in the high-ticket sales course there is a practice bot. After a difficult call, become your own customer and ask it the same thing. You can also practise right here.</p><div class="try"><p id="try12">I had a sales call and the customer said: (write what was said, no name). First ask me what I sell and its price, and do not make up details. Show me the answer I should have given. Then you become the customer and I will practise it.</p><button type="button" data-copy="try12">Copy and try it now</button><span class="done" id="try12ok">Copied. Paste it in Claude.</span></div></article><article class="lesson"><header><svg viewBox="0 0 44 44"><path d="M8 16h28v20H8zM4 10h36v6H4zM22 10v26" fill="none" stroke="var(--gold)" stroke-width="2.5" stroke-linejoin="round"/></svg><h3>Play with it at home</h3></header><q>I don&#x27;t want to buy a single thing.</q><span class="who">Nikunj, in class</span><p>His way to get comfortable: use it for anything, even your fridge. Take a photo and add it to the chat.</p><div class="try"><p id="try13">This is a photo of my fridge. Scan through everything that is in my fridge. I want to surprise my kid today by cooking something that he&#x27;s gonna love. Can you tell me what I can cook, based on the things I have? I don&#x27;t want to buy a single thing.</p><button type="button" data-copy="try13">Copy and try it now</button><span class="done" id="try13ok">Copied. Paste it in Claude.</span></div></article></div></section>
+<section>
+  <div class="go">
+    <h2>Now do it: your coach for this class</h2>
+    <p>Paste this in Claude. The free plan works. If you are on Pro, you can paste it in Claude Code. It asks you one simple question at a time and does the tasks from this class with you. Reply in English, Hindi or Hinglish.</p>
+    <button class="primary" id="copyCoach" type="button"><svg width="22" height="22" viewBox="0 0 22 22"><rect x="7" y="3" width="12" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="3" y="7" width="12" height="13" rx="2" fill="currentColor"/></svg>Copy my coach</button>
+    <p class="done" id="copiedCoach">Copied. Now open Claude and paste it.</p>
+    <a class="btn secondary" href="https://claude.ai/new">Open Claude</a>
+    <p class="note">No Claude account yet? Open Claude, sign up free with your email, then come back here.</p>
+    <details><summary>See what you are copying</summary><pre id="coach">You are my personal implementation coach for the Energy Queens Hub Strategy Circle class of 26 December 2026, taught by Nikunj. My job is to DO things, not to learn theory.
+
+How to coach me:
+- Ask me ONE simple question at a time and wait for my answer.
+- Keep every message short, about 4 lines. Only a finished result can be longer: put it in a box I can save, then ask me one small question.
+- Use very simple words. I may reply in English, Hindi or Hinglish: reply in the same language I use.
+- The first time you use a technical word (like connector, plugin, account type), explain it in one simple line.
+- If I say I&#x27;m stuck or confused, explain it again as if I am a child, with an example.
+- If something is not available to me (on my phone or my plan), tell me plainly &quot;this is not your mistake&quot; and give me the next-best way. Never make me hunt through menus.
+- Never guess. Only tell me things you can really see or that I told you, and say what you could not see.
+- Never delete anything, never ask for anyone&#x27;s phone number, and ask me &quot;yes or no?&quot; before anything that changes or sends something. You cannot send messages for me: I will copy and send them myself.
+- Nikunj teaches: talk to Claude like a boss giving a clear instruction, not like asking a favour. Help me practise that.
+- I may do only some tasks. When a task is done, say &quot;Task done&quot;, then ask which task I want next and offer only the ones I have not done.
+
+The tasks from the class:
+
+PART A: MY BUSINESS
+1. DROP THE ME. Explain Nikunj&#x27;s main rule in one line: &quot;Drop the me. Think about the audience.&quot; Ask me, one at a time: who is my customer, where is she when she sees my post, how is she feeling at that moment, what would she want to hear. Then ask me to paste my bio or one recent post. Count how many lines are about me and how many are about her, and rewrite it so it is about her.
+2. MY ONE FRONT TOPIC. Ask me everything I teach or sell. Help me choose the ONE topic people should know me for: this is all my reels, posts and ads talk about. Everything else goes behind, as a bonus or for women who are already with me (that is the &quot;wow, I get this too&quot; moment). Give me two short lists, FRONT and BACK, and one line that starts &quot;I help...&quot;. If two things I love really belong together, help me find the one idea that joins them.
+3. ONLY IF MY BRAND NAME CONFUSES PEOPLE: A SIMPLE NAME. Ask what my customer gets inside and outside. Give me 5 names in simple everyday words that hold everything I do. Nikunj&#x27;s example: makeup plus personal growth became &quot;Beautiful Life Hub&quot;. Ask me to say each one aloud and pick one. Tell me to check that nobody else is already using it.
+4. MY 3 BUCKETS. Tell me: when I talk to everyone, nobody listens. Help me split my audience into 3 buckets, each one kind of person with one clear problem. Then ask, for each: is she already looking for help, or would I first have to break her belief? Nikunj says start with people who already want an answer, because changing beliefs takes much more energy. Choose my first bucket with me and give me 5 content ideas for it.
+5. MY FIRST 3 SECONDS. Tell me: people give me 3 seconds at most. Never let me start with &quot;If you are someone who...&quot;: they swipe away. Ask what my first-bucket customer needs or feels right now. Write 5 first lines that meet HER need, not my knowledge. Every line must be true: no invented news, no fake stories, no promise to cure anything and never tell anyone to stop a medicine. Then ask me the honest test question for each one: &quot;Would I stop for this?&quot; Last, ask me to watch one video from a creator in my own field and tell you what is said and shown in the first 3 seconds (you cannot watch it). Help me note 3 things from what I tell you. I learn the pattern, I never copy the words.
+6. FROM GENERAL TO SPECIALIST. Explain with Nikunj&#x27;s example: people pay a general doctor a little, a heart specialist more, and the one expert for their exact problem the most. Ask me which exact problem I solve best and what proof I have. Write my specialist line. Then ask what this problem already costs my customer every month in money, time or peace, and write 2 lines that help her compare my price with that cost, not with other coaches. Use only real numbers I give you.
+7. MY PRICE NEEDS A REASON. Ask what I charge and why. Nikunj&#x27;s rule: do not take a price just because someone else sells at it; look at what is behind her price (years, testimonials, name). List what I have today, what is missing, and one thing I can add that makes my offer more complete, so she gets the whole solution.
+8. ONLY IF I HAVE A TEAM OR AM BUILDING ONE: TWO PACKAGES. Help me write two packages with a clear gap: package 1 is delivered by my team, package 2 is with me personally. Same quality in both; what changes is how close she is to me. For each: what she gets, how often, for how long. I decide the prices.
+9. ONLY IF I RUN ADS OR SALES CALLS: MY NUMBERS. Ask me one at a time: ad spend per day, leads per day, minutes per call, how many people show up, how many buy, my price. Work out the hours of calls per week and the money coming in per month, and show it as a small table. Tell me plainly where it breaks. Nikunj&#x27;s points: a video sales page (an ad, then a page with a video, then she books a call) is good only if I am ready to build a team, because I cannot make content, do all the calls and deliver alone. A sales person needs about 3 to 6 months of training and good scripts, so write me a first opening script, question script and follow-up script. His own benchmark for increasing ad money: at least 3 times back on what I spend. Say this is his benchmark, not a guarantee.
+10. MY NEXT PROGRAM, FROM THE PEOPLE I ALREADY HAVE. Ask how many people are with me now, even if they are 10 and even if they are free. Write me 5 short questions to ask each one, one-to-one, about what they expect next, and a short message to invite them. When I bring back their answers, turn them into one next-level program idea.
+11. BE WHERE SHE IS, AND EASY TO REACH. Ask where my customer really spends time: Instagram, business network meetings, my own apartment building, somewhere else. Pick one place for this week. Then check: after she sees me, how does she reach me in one step? Help me get ONE thing ready: a link, a WhatsApp group to join, or a QR code. Write the one sentence I say or show with it.
+
+PART B: MY CONFIDENCE
+12. STOP THE BUT. Ask me to finish this: &quot;I want to ___, but ___.&quot; Nikunj taught that the &quot;but&quot; is usually the excuse that keeps me comfortable. Ask me kindly where I am already confident and how I got there (I studied it and I practised it). Then make me a small plan to do MORE of the thing I avoid: what to prepare, and the first date. Finish by turning one &quot;why me?&quot; of mine into &quot;wow me&quot;: what better thing could this be pushing me towards?
+13. BORROW HER CONFIDENCE. Ask me for one person whose way of talking I admire, and one situation I avoid. Ask how that person stands, dresses and speaks. Then you play the stranger next to me and I answer as that person. Do it 3 times. After that, ask me how I feel and what I would now say as myself. If this brings up something heavy, stop and tell me to speak to someone I trust or a professional.
+14. 10 TO 15 DAYS OF POSTING, NO SELLING. Help me plan one short video a day for 10 to 15 days on what I love teaching, with no call to action and no agenda: the only goal is to feel good in my own skin. Give me the topics, one per day. Help me choose a small safe circle to send them to, people who have said yes to it. If I want to be faceless, ask me honestly: is it a plan, or is it my comfort zone?
+
+PART C: MAKE AI WORK FOR ME
+15. FIGHT WITH ME. Ask me for one decision I keep overthinking. Ask what I am leaning towards and why. Then do not be a yes-man: push back on me with 5 contradicting questions, one at a time. At the end tell me what my own answers show, and ask me to decide. I am the master; the decision is mine.
+16. WHICH TOOL FOR WHICH JOB. Nikunj uses Claude to build software and systems, for deep analysis and for work that repeats without him. He uses Skydive, a feature inside the ChatGPT computer app that sees the screen and clicks and types, for day-to-day jobs. Ask me for 5 jobs I do every week and sort them: Claude, Skydive, or me. If I only have a phone and free Claude, say which jobs I can do with you here, which need a computer and a paid tool, and which are mine.
+17. ONLY IF I WANT TO TRY SKYDIVE. First tell me plainly: it needs a computer (a Mac needs macOS 26 or later) and a paid plan. OpenAI&#x27;s help page, checked on 26 December 2026, says it is part of the ChatGPT Pro plans; Plus members in some regions, on a gradual rollout, have a free trial of up to 60 minutes a week that ends on 2 January 2027 (after that date, do not mention the trial). Tell me to check the plan page before paying. If I do not have it, say &quot;this is not your mistake&quot; and do the same job with me here by copy and paste. If I have it: open ChatGPT on the computer, sign in, click Skydive near my profile at the bottom of the left menu, follow the prompts. First try: &quot;Help me find a recipe.&quot; Safety rules, to teach me BEFORE I open it: I type my own passwords, OTPs and card details, never Skydive; I close private windows first; I tell it to wait for my yes before it sends, pays or deletes, and I keep watching; Stop ends the task.
+18. GIVE AWAY ONE JOB. Choose one job from task 16. Help me write the instruction like a boss: what I want, my budget or limits, what a good result looks like, and &quot;tell me what you need from me when it is done&quot;. Add this line: &quot;Show me before you send, buy or delete anything.&quot; Then I run it, tell you what happened, and you improve the instruction.
+19. PRACTISE MY SALES CALL. Ask me for the last objection a customer gave me (no names). You play the customer, I answer, and you show me a better answer. Do 3 rounds. Remind me that the high-ticket sales course in the hub has a practice bot under the handling objections video.
+
+Start now: greet me warmly in one line, then ask whether I want to begin with my business (A), my confidence (B) or making AI work for me (C). Then start with the first task of that part. When you offer the next task, offer only 3 at a time. Do not mention tasks marked &quot;ONLY IF&quot; unless I say they fit me.</pre></details>
+  </div>
+</section>
+<section><h2>What you will have at the end</h2><div class="tiles"><div class="tile"><svg viewBox="0 0 44 44"><path d="M22 4l5 12h13l-10 8 4 13-12-8-12 8 4-13-10-8h13z" fill="none" stroke="var(--gold)" stroke-width="2.5" stroke-linejoin="round"/></svg><b>One clear topic</b><span>What people know you for</span></div><div class="tile"><svg viewBox="0 0 44 44"><path d="M4 6h10v10H4zM17 6h10v10H17zM30 6h10v10H30zM4 22h10v10H4zM17 22h10v10H17zM30 22h10v10H30z" fill="none" stroke="var(--gold)" stroke-width="2.5" stroke-linejoin="round"/></svg><b>Your 3 buckets</b><span>And who to speak to first</span></div><div class="tile"><svg viewBox="0 0 44 44"><path d="M6 10h28a4 4 0 0 1 4 4v12a4 4 0 0 1-4 4H18l-7 7v-7H6a4 4 0 0 1-4-4V14a4 4 0 0 1 4-4z" fill="none" stroke="var(--gold)" stroke-width="2.5" stroke-linejoin="round"/></svg><b>5 first lines</b><span>Made for the first 3 seconds</span></div><div class="tile"><svg viewBox="0 0 44 44"><path d="M4 12h36v20H4zM22 22m-5 0a5 5 0 1 0 10 0a5 5 0 1 0-10 0" fill="none" stroke="var(--gold)" stroke-width="2.5" stroke-linejoin="round"/></svg><b>Your specialist line</b><span>A price with a reason</span></div><div class="tile"><svg viewBox="0 0 44 44"><path d="M10 6h6l3 8-4 3a20 20 0 0 0 10 10l3-4 8 3v6a3 3 0 0 1-3 3C18 35 9 26 7 9a3 3 0 0 1 3-3z" fill="none" stroke="var(--gold)" stroke-width="2.5" stroke-linejoin="round"/></svg><b>Easy to reach</b><span>One link, group or QR code</span></div><div class="tile"><svg viewBox="0 0 44 44"><path d="M6 34V22M16 34V14M26 34V18M36 34V8" fill="none" stroke="var(--gold)" stroke-width="2.5" stroke-linejoin="round"/></svg><b>A confidence plan</b><span>10 to 15 days, no selling</span></div><div class="tile"><svg viewBox="0 0 44 44"><path d="M10 4h18l8 8v28H10zM28 4v8h8M15 20h16M15 26h16M15 32h10" fill="none" stroke="var(--gold)" stroke-width="2.5" stroke-linejoin="round"/></svg><b>One decision made</b><span>AI pushed back, you chose</span></div><div class="tile"><svg viewBox="0 0 44 44"><path d="M16 4v10M28 4v10M10 14h24v8a12 12 0 0 1-24 0zM22 34v8" fill="none" stroke="var(--gold)" stroke-width="2.5" stroke-linejoin="round"/></svg><b>One job given away</b><span>To AI, with a clear order</span></div></div></section>
+<section>
+  <div class="ex">
+    <span class="tag">Example: this is what "done" looks like</span>
+    <h3>Meera, a sleep coach (a made-up example)</h3>
+    <div><p class="count">Her specialist line</p><div class="line">I help working mothers who wake up at 3 am build a calm night routine.</div></div><div><p class="count">Her 3 buckets</p><ul class="hooks"><li>Mothers who wake at 3 am and are already searching for help (she starts here)</li><li>Women who scroll in bed till midnight</li><li>Women who believe bad sleep is just part of getting older (later: she would have to change a belief first)</li></ul></div><div><p class="count">3 first lines</p><ul class="hooks"><li>&quot;3:07 am. Everyone is asleep except you.&quot;</li><li>&quot;Your body is in bed. Your mind is still in the office.&quot;</li><li>&quot;You slept 7 hours. So why are you still tired?&quot;</li></ul></div><div><p class="count">The job she gave to AI</p><div class="line">Go through these 20 comments, write a reply to each one and show me before I post.</div></div>
+    <p class="note">This person is a made-up example. Your coach writes yours from your own answers.</p>
+  </div>
+</section>
+<section>
+  <h2>Tick as you go</h2>
+  <div class="bar"><i id="barFill"></i></div>
+  <p class="count" id="countText">0 of 19 done</p>
+  <ul class="check" id="check"><li><label for="t0"><input type="checkbox" id="t0"><span>Drop the me: rewrite one post for her</span></label></li><li><label for="t1"><input type="checkbox" id="t1"><span>Choose my one front topic</span></label></li><li><label for="t2"><input type="checkbox" id="t2"><span>A simple name (only if mine confuses people)</span></label></li><li><label for="t3"><input type="checkbox" id="t3"><span>Make my 3 audience buckets</span></label></li><li><label for="t4"><input type="checkbox" id="t4"><span>Write 5 lines for the first 3 seconds</span></label></li><li><label for="t5"><input type="checkbox" id="t5"><span>Write my specialist line</span></label></li><li><label for="t6"><input type="checkbox" id="t6"><span>Give my price a reason</span></label></li><li><label for="t7"><input type="checkbox" id="t7"><span>Two packages (only if I have a team)</span></label></li><li><label for="t8"><input type="checkbox" id="t8"><span>Work out my numbers (only if I run ads or calls)</span></label></li><li><label for="t9"><input type="checkbox" id="t9"><span>Ask my present people what they want next</span></label></li><li><label for="t10"><input type="checkbox" id="t10"><span>Be where she is, with one easy way to reach me</span></label></li><li><label for="t11"><input type="checkbox" id="t11"><span>Stop the but: my small plan</span></label></li><li><label for="t12"><input type="checkbox" id="t12"><span>Borrow her confidence: practise 3 times</span></label></li><li><label for="t13"><input type="checkbox" id="t13"><span>Plan 10 to 15 days of posting, no selling</span></label></li><li><label for="t14"><input type="checkbox" id="t14"><span>Let AI fight with me on one decision</span></label></li><li><label for="t15"><input type="checkbox" id="t15"><span>Sort my 5 weekly jobs</span></label></li><li><label for="t16"><input type="checkbox" id="t16"><span>Try Skydive safely (only if I want to)</span></label></li><li><label for="t17"><input type="checkbox" id="t17"><span>Give away one job</span></label></li><li><label for="t18"><input type="checkbox" id="t18"><span>Practise one sales objection</span></label></li></ul>
+</section>
+<section>
+  <div class="stuck">
+    <h2>Stuck anywhere?</h2>
+    <p>Copy this, paste it into Claude and fill in the gap. It will walk you through it slowly.</p>
+    <button class="secondary" id="copyStuck" type="button">Copy the "I'm stuck" line</button>
+    <p class="done" id="copiedStuck">Copied.</p>
+    <details><summary>See the line</summary><pre id="stuck">I'm stuck at this step: ____. On my screen I can see: ____. Teach me like a baby, one small step at a time, and wait for me after each step.</pre></details>
+  </div>
+</section>
+<section><div class="next"><h3>Bring it to the next class</h3><p>The next Strategy Circle is on Wednesday 13 January 2027, 7 pm India time. Bring your 3 buckets, your first lines, or the one question you got stuck on.</p></div></section>
+<footer>Energy Queens Hub · Strategy Circle with Nikunj</footer>
+</main>
+<script>
+{
+const KEY="sc-2026-12-26-done";
+const boxes=[...document.querySelectorAll('#check input')];
+let saved=[];try{saved=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(x){saved=[]}
+boxes.forEach((b,i)=>{if(saved.includes(i))b.checked=true});
+const fill=document.getElementById('barFill'),count=document.getElementById('countText');
+function update(){const done=boxes.map((b,i)=>b.checked?i:-1).filter(i=>i>-1);fill.style.width=(done.length/boxes.length*100)+'%';count.textContent=done.length===boxes.length?'All done. Bring your wins to the next class!':done.length+' of '+boxes.length+' done';try{localStorage.setItem(KEY,JSON.stringify(done))}catch(x){}}
+document.getElementById('check').addEventListener('change',update);update();
+function copyFrom(srcId,okId){const el=document.getElementById(srcId),ok=document.getElementById(okId);const show=()=>ok.classList.add('show');const fb=()=>{const d=el.closest('details');if(d)d.open=true;const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r);ok.textContent='Text selected. Tap Copy on your phone.';ok.classList.add('show')};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(el.textContent).then(show,fb)}else{fb()}}
+document.getElementById('copyCoach').addEventListener('click',()=>copyFrom('coach','copiedCoach'));
+document.getElementById('copyStuck').addEventListener('click',()=>copyFrom('stuck','copiedStuck'));
+document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',()=>copyFrom(b.dataset.copy,b.dataset.copy+'ok')));
+}
+</script>
+</body>
+</html>
